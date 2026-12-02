@@ -39,3 +39,7 @@ A refusal whose bypass had been named correctly moved about thirty hand-written 
 ## Case 9 - the skill grew by reviewing itself (Step 4, a new instance is a case)
 
 2026-11-17: after some three months of post-mortems on post-mortems, `SKILL.md` held 4.118 words, 1.100 of them in Step 4, with eight measurements inline. The rule that an instruction file may not grow net applied to every file except this one. The measurements moved here and the material on checks to `gates.md`. The same review found that the report check refused a finding from a chat with no project files, which the fallback promised to support; the check now accepts *no destination: delivered as text*.
+
+## Case 10 - the still-open read ran on a stale tree (Step 4, check that a finding is still OPEN)
+
+2026-11-23: a finding said a test still started `bash` by bare name and proposed `shutil.which("bash")`. The still-open read ran in a worktree last synced hours earlier; origin already held two commits from another session that had fixed the test and added a check refusing the pattern. The proposed fix was also wrong: started from PowerShell, `shutil.which("bash")` returns the WSL launcher too. The finding turned out to be closed only when the user's go triggered a sync. The read is only as current as the tree it reads.

@@ -50,7 +50,7 @@ Walk the session in order. Per significant step: what was attempted, what actual
 
 ## Step 2 - Assess execution
 
-One line per read. Reads 8 to 13 are bound by the evidence rule: a turn you can point at, never a hypothetical.
+One line per read. Reads 8 to 14 are bound by the evidence rule: a turn you can point at, never a hypothetical.
 
 1. **Outcome:** delivered versus asked, and solid or works-for-now.
 2. **Efficiency:** direct path or detour, and where the detour started.
@@ -65,6 +65,7 @@ One line per read. Reads 8 to 13 are bound by the evidence rule: a turn you can 
 11. **No-op instructions:** which standing instruction was loaded and changed nothing? That is a prune candidate.
 12. **Assumption instead of asking:** did you act on your own judgement where a cheap question would have settled it, and did it turn out wrong, risky or costly?
 13. **Destructive command without surfacing:** did you run `reset --hard`, `clean -f`, `checkout --`, a force-push or similar without flagging it first? Name the command and turn. Safe in hindsight does not excuse the missing flag.
+14. **Open ends:** what did the session leave open at its end? A question to the user that got no answer, a promise or parked step (*later*, *next session*, *I park this*) that was never carried out, a follow-up named only as a sentence. Each with its turn. **A question the user passed over is not open when their next message asked a counter-question or gave context about the same subject, and the question was then re-asked or settled:** the user often answers a question with a question first. It is open only when the session ended with it still unsettled. An item already in the backlog, the notice board or a pending file is not open either; name where it stands. These go in the report's `## Open ends` section, not in the findings: they are state to act on, not a cause. `none` when nothing is open.
 
 Flag anything that felt harder than it should have, even where it eventually succeeded.
 
@@ -97,7 +98,7 @@ A finding without a destination is not delivered. Each one names the file and th
 
 **A new instance of an existing rule is a case, not a new rule.** Before routing to an instruction file, read the destination's section headings and name the rule this is an instance of. If its tell would have recognised this moment, the action is to add the trace to that rule's case file and, at most, sharpen the tell in place. A new rule is for a cause no existing rule names. An addition to an always-loaded file names what it merges, shortens or moves out, so the file does not grow net. **This holds for this skill too:** a finding about `post-mortem` itself adds its measurement to `references/cases.md` and changes at most one sentence here.
 
-**Check that a finding is still OPEN before you propose it.** Per finding, read: the destination's section headings (a search for your own words misses a rule written in other words, case 4), the search `references/local.md` names for an existing helper, and the backlog, parked and wontfix items included. When the action names an existing script, rule or file as the mechanism, open it and quote the line that does the job (case 3). The same read looks for a rule the change would CONTRADICT; if one exists, show both and let the user choose. A finding whose change already exists is reported as already closed, not proposed and not dropped.
+**Check that a finding is still OPEN before you propose it,** on a tree pulled just before (case 10). Per finding, read: the destination's section headings (a search for your own words misses a rule written in other words, case 4), the search `references/local.md` names for an existing helper, and the backlog, parked and wontfix items included. When the action names an existing script, rule or file as the mechanism, open it and quote the line that does the job (case 3). The same read looks for a rule the change would CONTRADICT; if one exists, show both and let the user choose. A finding whose change already exists is reported as already closed, not proposed and not dropped.
 
 **Propose, never apply.** The user decides. If a fix needs a choice between real alternatives, ask one question with labelled options. Once a finding is approved, execute the action as written; an extra file or a better idea is a separate ask.
 
@@ -111,11 +112,11 @@ Only for a finding that adds, loosens, changes or rejects a check, guard, hook, 
 
 ## Step 6 - Deliver
 
-At most **seven findings**, ranked by how often the cause would recur, not by how annoying the moment felt. Then the residue: what was noticed and NOT turned into a finding, and why. A finding whose action is none, or that was already closed, belongs in the residue or the closed list, not in the count.
+At most **seven findings**, ranked by how often the cause would recur, not by how annoying the moment felt. Then `## Open ends` (Step 2 read 14, required, `none` allowed). Then the residue: what was noticed and NOT turned into a finding, and why. A finding whose action is none, or that was already closed, belongs in the residue or the closed list, not in the count.
 
 Format per finding: **What happened** (factual, with its trace) / **Root cause** (systemic, naming an artefact) / **Action** (file plus change) / **Proof** (what will show the change works: a check that now refuses, a test that passes, or the next situation in which the old mistake would have happened; if none can be named, say so) / **Recurrence** (high, medium, low) / **Still open** (the result of the Step 4 read: a path in backticks with the line or heading that does or does not do the job, *no existing mechanism after reading <file>*, or *no destination: delivered as text*).
 
-**Write the report to a file and check it.** One `### Finding N` block per finding, then `python scripts/check_report.py <file>` from this skill's folder; fix what it refuses. The file goes to the scratchpad, or where `references/local.md` keeps reports that must outlive the chat. Where no Python is available, check the six fields by hand and say so.
+**Write the report to a file and check it.** One `### Finding N` block per finding, then `python scripts/check_report.py <file>` from this skill's folder; fix what it refuses. The file goes where `references/local.md` keeps reports; only without such a place, to the scratchpad. Where no Python is available, check the six fields by hand and say so.
 
 **The response shows every finding in full**, with all its field lines, then the path. A standing instruction to answer briefly does not shorten this: the findings ARE the answer (case 6).
 

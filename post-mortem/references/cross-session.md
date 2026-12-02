@@ -11,6 +11,8 @@ Steps 1 to 6 of `SKILL.md` read ONE session. This mode reads MANY, in one of two
 
 The two do not substitute for each other: recurring work treats a job that already has a skill as covered, which is exactly the job a comparison is about.
 
+**Choosing which single sessions deserve a review is neither form, and it needs no model.** List the candidates with a script and let the user pick, instead of running a review over every session: the volume eats the token budget, a review usually ends on a decision a headless run cannot ask for, and unread reports pile up. A working selection rule (from one personal setup; its thresholds are guesses to calibrate on a week of real data): idle for 24 hours or more, and never reviewed, or 10 or more user turns since the last review, or a friction signal (a refused Stop hook, a user correction, a repeated tool error). Small sessions without friction drop out.
+
 ## Recurring work
 
 This form reads many sessions for the same kind of request done by hand again and again, and asks which of those jobs should become an artefact. Steps are ordered: clustering before extraction produces keyword buckets, and proposing before the gap-fit check produces duplicates.

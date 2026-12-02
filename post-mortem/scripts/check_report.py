@@ -20,6 +20,9 @@ each with text. The check refuses a block when:
   - the Action adds, loosens or changes a guard, gate, check, lint, hook or refusal and the block has no
     Class line naming CONTRACT, TIER or QUIRK (or n.a. with a reason).
 It also refuses more than seven findings, and a file with no finding block and no zero-findings line.
+And it refuses a report without an `## Open ends` section (or `## Open eindjes`) holding at least one
+line, `none` included: Step 2 read 14 lists what the session left open, and a read
+that only lives in prose gets skipped.
 
 What stays judgement: whether the Proof was actually run, whether the cause is systemic, whether the
 Class is right. Exit 0 when every block passes, 1 when one fails, 2 on a usage error.
@@ -50,6 +53,17 @@ PROOF_OK = re.compile(r"`[^`]+`|#\d+|(?i:\bcannot be (?:named|proven|shown)\b|\b
 STILL_OPEN_OK = re.compile(r"`[^`]*(?:/|\.[a-z]{1,4})[^`]*`|(?i:after reading|na het lezen van)\s+\S+"
                            r"|(?i:\bno destination\b|\bgeen bestemming\b)")
 ZERO = re.compile(r"(?i)zero findings|geen bevindingen|nothing to change")
+OPEN_ENDS = re.compile(r"(?im)^#{2,4}\s+(?:open ends|open eindjes)\b.*\n((?:(?!#{1,4}\s).*(?:\n|$))*)")
+
+
+def open_ends_problem(text):
+    """One report problem when the Open ends section is missing or empty, else None."""
+    m = OPEN_ENDS.search(text)
+    if m is None:
+        return "no ## Open ends section (Step 2 read 14; write none when nothing is open)"
+    if not m.group(1).strip():
+        return "the Open ends section is empty: list each item with its turn, or write none"
+    return None
 
 
 def field(block, name):
@@ -112,6 +126,9 @@ def main(argv):
         print("check_report: %s" % e)
         return 2
     n, per, top = check(text)
+    oe = open_ends_problem(text)
+    if oe:
+        top = top + [oe]
     bad = 0
     for num, probs in per:
         for p in probs:
