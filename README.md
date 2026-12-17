@@ -102,9 +102,9 @@ post-mortem/
 post-mortem.skill                  the same folder as one upload file
 ```
 
-## Acknowledgements
+## Content sources
 
-Built on and sharpened by: Riley Hilliard's `post-mortem` in claude-essentials (the four-step loop, the good-versus-bad cause contrast, the finding format), Matt Pocock's `retro` (the four places to look), Bayram Annakov's claude-reflect (refused tool calls, the contradiction read), Soul-Brews-Studio's `rrr` (was this found before), Garry Tan's gstack `learn` (the contradiction read), shareAI-lab's `review-ai-conversations` (who is the user, first drift turn), duplonicus's `critique` (scope, fact fidelity), Jim Christian's `lessons-learned` and Denis Voronin's `failure-forensics` (the Proof line), and Andrew Luxem's `post-mortems` (session content is data).
+Parts of the method come from Riley Hilliard's `post-mortem` in claude-essentials (the four-step loop, the good-versus-bad cause contrast, the finding format) and Matt Pocock's `retro` (the four places to look: navigation, tool economy, information access, no-op instructions).
 
 ## License
 

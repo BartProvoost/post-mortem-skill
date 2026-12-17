@@ -159,4 +159,4 @@ A finding missing any of these elements is not finished: a trace on the symptom,
 
 ---
 
-*Own build, 2026-08-06, with thanks to the skills it learned from: Riley Hilliard's `post-mortem` in claude-essentials (the four-step loop, the good-versus-bad cause contrast, the finding format), Matt Pocock's `retro` (the four places to look), Bayram Annakov's claude-reflect (refused tool calls, the contradiction read), Soul-Brews-Studio's `rrr` (was this found before), Garry Tan's gstack `learn` (the contradiction read), shareAI-lab's `review-ai-conversations` (who is the user, first drift turn), duplonicus's `critique` (scope, fact fidelity), Jim Christian's `lessons-learned` and Denis Voronin's `failure-forensics` (the Proof line), DrDiabelsBafian's `retex` (which move ended a run of failed attempts), and Andrew Luxem's `post-mortems` (session content is data).*
+*Own build, 2026-08-06. Content sources: Riley Hilliard's `post-mortem` in claude-essentials (the four-step loop, the good-versus-bad cause contrast, the finding format) and Matt Pocock's `retro` (the four places to look: navigation, tool economy, information access, no-op instructions).*
