@@ -22,7 +22,7 @@ Every finding that adds, loosens or changes a check carries one line with three 
 
 - **Class.** CONTRACT (right regardless of who executes it, never expires), TIER (compensates the attention of a cheaper model tier, expires only when that tier is gone) or QUIRK (compensates one model family or version, the only class that genuinely dates).
 - **Displacement.** What failure mode replaces the one this closes, and what is the cheapest way to satisfy the new gate without doing the work? Cover it, or record it as the known residual.
-- **The gate's own cost.** What does it refuse, or push into hand work elsewhere, on a run where nothing is wrong (case 8)?
+- **The gate's own cost.** What does it refuse, or push into hand work elsewhere, on a run where nothing is wrong (case 8)? Measure it over every file class the check reads, not over the files the finding is about (case 15).
 
 ## Proving it
 

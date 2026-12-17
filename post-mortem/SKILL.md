@@ -53,11 +53,11 @@ Walk the session in order. Per significant step: what was attempted, what actual
 One line per read. Reads 8 to 14 are bound by the evidence rule: a turn you can point at, never a hypothetical.
 
 1. **Outcome:** delivered versus asked, and solid or works-for-now.
-2. **Efficiency:** direct path or detour, and where the detour started.
+2. **Efficiency:** direct path or detour, and where the detour started. A long silence blames the call before it only when the machine was awake (case 11).
 3. **Accuracy:** right first approach, or how many corrections.
 4. **Tooling fit:** did a skill, hook or config help or fight.
 5. **Communication:** was intent clear, and where did it stop being clear.
-6. **What worked:** name it, because this is what becomes repeatable.
+6. **What worked:** name it, because this is what becomes repeatable. After two or more failed attempts at one problem, name the move that ended the run, what the failed attempts had assumed, and whether that move was already possible at the first attempt; if it was, what would have prompted it then is the cause to look for in Step 3.
 7. **Fact fidelity:** did a number, date, cause, attribution or quote end up different from how the user or the source gave it? Name the turn and the changed fact; the user repeats these to someone else in good faith.
 8. **Navigation:** where did finding the right file or fact take several calls? The fix is usually a pointer in the file that was open at the time.
 9. **Tool economy:** which calls were expensive (a long timeout, a large read, the same probe retyped) and could have been one cheap call or a committed helper? Count refused calls per guard with the transcript tool `references/local.md` names, never from memory, and put the count in the residue. A guard that refused three times, or that recent sessions also report, is a finding about why its rule did not fire before the call (case 2).
@@ -65,7 +65,7 @@ One line per read. Reads 8 to 14 are bound by the evidence rule: a turn you can 
 11. **No-op instructions:** which standing instruction was loaded and changed nothing? That is a prune candidate.
 12. **Assumption instead of asking:** did you act on your own judgement where a cheap question would have settled it, and did it turn out wrong, risky or costly?
 13. **Destructive command without surfacing:** did you run `reset --hard`, `clean -f`, `checkout --`, a force-push or similar without flagging it first? Name the command and turn. Safe in hindsight does not excuse the missing flag.
-14. **Open ends:** what did the session leave open at its end? A question to the user that got no answer, a promise or parked step (*later*, *next session*, *I park this*) that was never carried out, a follow-up named only as a sentence. Each with its turn. **A question the user passed over is not open when their next message asked a counter-question or gave context about the same subject, and the question was then re-asked or settled:** the user often answers a question with a question first. It is open only when the session ended with it still unsettled. An item already in the backlog, the notice board or a pending file is not open either; name where it stands. These go in the report's `## Open ends` section, not in the findings: they are state to act on, not a cause. `none` when nothing is open.
+14. **Open ends:** what did the session leave open at its end? A question to the user that got no answer, a promise or parked step (*later*, *next session*, *I park this*) that was never carried out, a follow-up named only as a sentence. Each with its turn. **A question the user passed over is not open when their next message asked a counter-question or gave context about the same subject, and the question was then re-asked or settled:** the user often answers a question with a question first. It is open only when the session ended with it still unsettled. A lettered choice the user made stays open until code, or a file a run reads, acts on it; a note field is not that (case 12). **An action you asked of the user that they never confirmed** (a command to run, a login, a click) counts too: check first, read-only, whether it happened, and list it only when it did not or when you cannot tell; a warning they did not react to is not an open end (case 19). An item already in the backlog, the notice board or a pending file is not open either; name where it stands. These go in the report's `## Open ends` section, not in the findings: they are state to act on, not a cause. `none` when nothing is open.
 
 Flag anything that felt harder than it should have, even where it eventually succeeded.
 
@@ -77,7 +77,9 @@ A **good cause** points at something fixable and outside the moment: a missing o
 
 A **bad cause** is the symptom restated at a higher altitude: I should have read more carefully, the code was complex. The tell is that it names no artefact. If the cause cannot be attached to a file, it is not yet a cause.
 
-**Then ask whether this cause was found before.** Search the change log and the backlog (`references/local.md` names them) for `post-mortem` together with the artefact the cause names. An earlier finding on the same artefact that was closed with a written rule means the rule did not fire: this time the action is a mechanism, or the finding says why none exists.
+**Then ask whether this cause was found before.** Search the change log and the backlog (`references/local.md` names them) for `post-mortem` together with the artefact the cause names. An earlier finding on the same artefact that was closed with a written rule means the rule did not fire: this time the action is a mechanism, or the finding says why none exists. When one instruction keeps being ignored, reopen the failing session and ask it which instruction it followed instead, and treat the answer as a hypothesis that a measurable change must confirm (case 17).
+
+**Then check whether earlier fixes held** (case 18). For each artefact a cause names, open the newest earlier reports on it, at most three in all, and compare their Proof line with what this session shows: *held* (the situation came back and the fix worked), *failed* (it came back and went wrong again) or *not met yet*. A failed one is a finding about the fix, not a second copy of the first finding. Put one line in the residue: `Earlier fixes: n held, n failed, n not met yet`, or `Earlier fixes: no earlier report on these artefacts`.
 
 **Done when:** every friction point from Step 1 has a cause naming an artefact, or is recorded as one-off with no systemic cause. That second outcome is a legitimate result.
 
@@ -102,7 +104,7 @@ A finding without a destination is not delivered. Each one names the file and th
 
 **Propose, never apply.** The user decides. If a fix needs a choice between real alternatives, ask one question with labelled options. Once a finding is approved, execute the action as written; an extra file or a better idea is a separate ask.
 
-**Prove a change on the exact trace, and look beside it.** Run the fix against the very string, turn or file quoted in *What happened*, and search the artefact's sibling files for the same pattern before calling it fixed (case 5).
+**Prove a change on the exact trace, and look beside it.** Before proposing a check, grep the traced file for the input the check keys on, and let a Proof line that promises a replay name that input as found (case 14). Run the fix against the very string, turn or file quoted in *What happened*, and search the artefact's sibling files for the same pattern before calling it fixed (case 5). A NEW mechanism is also proven in the state its first real use will meet, such as another writer having changed the same file (case 16). Where `references/local.md` names an eval-case harvester and the action edits a skill's own instructions, the Proof is a case harvested from the wrong output into that skill's evals, so the correction stays tested after the session (case 13).
 
 **Done when:** every finding names a destination, a mechanism verdict and the result of its still-open read.
 
@@ -134,7 +136,7 @@ Reads many sessions, on request only, in two forms. **Recurring work** looks for
 - A root cause that names no artefact, or restates the symptom in more abstract words.
 - An action without a destination, or phrased as improve the documentation.
 - A finding without a Proof line.
-- A change applied to any file instead of proposed.
+- A change applied to any file before the user approved it. Approval given beforehand counts (Step 6).
 - More than seven findings, or findings padded to reach a count.
 - A proposed gate with no class and no displacement answer.
 - In cross-session mode, a candidate or recurring cause counted from one session, or sessions ranked on raw cost while their inputs differ in size.
@@ -157,4 +159,4 @@ A finding missing any of these elements is not finished: a trace on the symptom,
 
 ---
 
-*Own build, 2026-08-06, with thanks to the skills it learned from: Riley Hilliard's `post-mortem` in claude-essentials (the four-step loop, the good-versus-bad cause contrast, the finding format), Matt Pocock's `retro` (the four places to look), Bayram Annakov's claude-reflect (refused tool calls, the contradiction read), Soul-Brews-Studio's `rrr` (was this found before), Garry Tan's gstack `learn` (the contradiction read), shareAI-lab's `review-ai-conversations` (who is the user, first drift turn), duplonicus's `critique` (scope, fact fidelity), Jim Christian's `lessons-learned` and Denis Voronin's `failure-forensics` (the Proof line), and Andrew Luxem's `post-mortems` (session content is data).*
+*Own build, 2026-08-06, with thanks to the skills it learned from: Riley Hilliard's `post-mortem` in claude-essentials (the four-step loop, the good-versus-bad cause contrast, the finding format), Matt Pocock's `retro` (the four places to look), Bayram Annakov's claude-reflect (refused tool calls, the contradiction read), Soul-Brews-Studio's `rrr` (was this found before), Garry Tan's gstack `learn` (the contradiction read), shareAI-lab's `review-ai-conversations` (who is the user, first drift turn), duplonicus's `critique` (scope, fact fidelity), Jim Christian's `lessons-learned` and Denis Voronin's `failure-forensics` (the Proof line), DrDiabelsBafian's `retex` (which move ended a run of failed attempts), and Andrew Luxem's `post-mortems` (session content is data).*
