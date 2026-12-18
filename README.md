@@ -4,6 +4,8 @@ A skill for Claude Code (and other agents that read `SKILL.md` skills) that revi
 
 > A lesson that does not reach a file is lost the moment the chat ends.
 
+**Not English only.** Reports may be written in English or Dutch out of the box, and another language is one file, no code (see *Your language* below).
+
 ## One session or many
 
 | You ask | It does |
@@ -86,6 +88,15 @@ The skill names destinations by role (your instruction file, your backlog, your 
 
 Without `local.md` the skill still works: it asks once where each role lives and delivers findings as text for anything nobody can name. That also covers a chat with no project files at all.
 
+## Your language
+
+The review itself follows the language you work in. The report checker (`scripts/check_report.py`) looks for words: the field labels (*What happened*, *Root cause*, ...), the state of a finding (*proposed*, *executed*), and phrases such as *no proof* or *after reading*. Those words live in `post-mortem/languages/`, one file per language, and every file there is loaded and merged, so a report may use any of them.
+
+- `en.json` is required and ships with the skill; `nl.json` (Dutch) ships too.
+- To add a language, copy `en.json` to `de.json`, `fr.json` or similar and translate the values.
+- Each value is a case-insensitive regular expression, so a word stem with its endings (`refus\w*`) or several alternatives (`executed|built`) are allowed. That matters in languages with more inflection than English: translate the forms people actually write, not just the dictionary word.
+- To use English only, delete `nl.json`.
+
 ## Files
 
 ```
@@ -97,8 +108,12 @@ post-mortem/
     cross-session.md               only when reading many sessions (comparison, recurring work)
     gates.md                       only when a finding proposes or changes a check
     cases.md                       the measurements behind the rules
+  languages/
+    en.json                        English words the checker looks for (required)
+    nl.json                        the same in Dutch; add your own language beside them
   scripts/
     check_report.py                checks a report file against the finding format
+    languages.py                   loads and merges every file in languages/
 post-mortem.skill                  the same folder as one upload file
 ```
 

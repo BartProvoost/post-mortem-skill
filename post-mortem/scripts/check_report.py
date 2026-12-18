@@ -8,9 +8,10 @@ already closed. A rule in prose had already failed in that mode, so the format i
 
     python check_report.py <report.md>
 
-A finding is a block under a heading that names it, `### Finding 3: ...` (or `Bevinding 3`). Each block
-needs the six field labels (What happened, Root cause, Action, Proof, Recurrence, Still open; Dutch forms accepted),
-each with text. The check refuses a block when:
+A finding is a block under a heading that names it, `### Finding 3: ...` (or the word in another language
+with a file in `languages/`, such as `Bevinding 3`). Each block needs the seven field labels (What happened,
+Root cause, Action, Proof, Recurrence, Still open, State; or their forms in any loaded language), each with text; State starts with proposed, executed (in <change>), rejected, parked or already closed.
+The check refuses a block when:
   - a field is missing or empty;
   - the Proof line holds no command in backticks, no turn or entry reference (`#123`) and no plain
     statement that no proof can be named (the skill allows that statement, not silence);
@@ -28,32 +29,35 @@ What stays judgement: whether the Proof was actually run, whether the cause is s
 Class is right. Exit 0 when every block passes, 1 when one fails, 2 on a usage error.
 """
 import io
+import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import languages  # noqa: E402
+
+# The words come from `languages/*.json` (en.json required, any other language merged in), so a report in
+# another language passes once its file is added, without a code change.
+L = languages.load()
 # `### Finding 3: ...`, or the bold line the skill's worked example uses (`> **Finding 1: ...**`)
-HEAD = re.compile(r"(?im)^(?:#{2,4}\s+|>?\s*(?=\*\*))(?:\*\*)?(?:finding|bevinding)\s*(\d+)\b.*$")
-FIELDS = {
-    "what happened": r"what happened|wat (?:er )?gebeurde",
-    "root cause": r"root cause|oorzaak",
-    "action": r"action|actie",
-    "proof": r"proof|bewijs",
-    "recurrence": r"recurrence|herhaling",
-    # From a post-mortem of a long session: a report proposed a log that an existing script already
-    # kept, because the step 4 still-open read was prose only.
-    "still open": r"still open|nog open",
-}
-NO_ACTION = re.compile(r"(?i)^\W*(?:none|geen|n\.?a\.?|no action|already closed|al gesloten|al opgelost)\b")
-GATE = re.compile(r"(?i)\b(?:guard|gate|check|lint|hook|refus\w*|weiger\w*|warn\w*|waarschuw\w*|block\w*)\b")
+HEAD = re.compile(r"(?im)^(?:#{2,4}\s+|>?\s*(?=\*\*))(?:\*\*)?(?:%s)\s*(\d+)\b.*$" % L["finding"])
+# Still open: from a post-mortem of a long session, where a report proposed a log that an existing script
+# already kept, because the step 4 still-open read was prose only. State: a state per finding, so findings
+# can be grouped over all reports; before it, 24 of 302 reports on one machine had a state at all.
+FIELDS = dict(L["fields"])
+STATE_LABEL = FIELDS["state"]
+STATE_OK = re.compile(r"(?i)^\W*(?:%s)\b" % "|".join(L["states"].values()))
+NO_ACTION = re.compile(r"(?i)^\W*(?:n\.?a\.?|%s)\b" % L["no_action"])
+GATE = re.compile(r"(?i)\b(?:%s)\b" % L["gate"])
 CLASS = re.compile(r"(?i)\*{0,2}class\b[^\n]*?(?:\b(?:CONTRACT|TIER|QUIRK)\b|n\.?a\.?\W+\w+\s+\w+)")
-PROOF_OK = re.compile(r"`[^`]+`|#\d+|(?i:\bcannot be (?:named|proven|shown)\b|\bkan niet\b|\bno proof\b|\bgeen bewijs\b)")
+PROOF_OK = re.compile(r"`[^`]+`|#\d+|(?i:\b(?:%s)\b)" % L["no_proof"])
 # A path (with a slash or a file extension) in backticks, a plain *after reading <file>*, or the
 # statement that the setup has no file to read (a chat without a project: the README promises the
 # skill works there, and until 2026-11-17 this check refused every finding from one).
-STILL_OPEN_OK = re.compile(r"`[^`]*(?:/|\.[a-z]{1,4})[^`]*`|(?i:after reading|na het lezen van)\s+\S+"
-                           r"|(?i:\bno destination\b|\bgeen bestemming\b)")
-ZERO = re.compile(r"(?i)zero findings|geen bevindingen|nothing to change")
-OPEN_ENDS = re.compile(r"(?im)^#{2,4}\s+(?:open ends|open eindjes)\b.*\n((?:(?!#{1,4}\s).*(?:\n|$))*)")
+STILL_OPEN_OK = re.compile(r"`[^`]*(?:/|\.[a-z]{1,4})[^`]*`|(?i:%s)\s+\S+|(?i:\b(?:%s)\b)"
+                           % (L["after_reading"], L["no_destination"]))
+ZERO = re.compile(r"(?i)%s" % L["zero"])
+OPEN_ENDS = re.compile(r"(?im)^#{2,4}\s+(?:%s)\b.*\n((?:(?!#{1,4}\s).*(?:\n|$))*)" % L["open_ends"])
 
 
 def open_ends_problem(text):
@@ -97,6 +101,8 @@ def problems(block):
         out.append("Still open names no file it read: quote a path with its line or heading, say "
                    "no existing mechanism after reading <file>, or, where the setup has no files, "
                    "no destination: delivered as text")
+    if got["state"] and not STATE_OK.search(got["state"]):
+        out.append("State starts with none of proposed, executed in <change>, rejected, parked or already closed")
     if got["action"] and NO_ACTION.search(got["action"]):
         out.append("Action is none or already closed: move it to the residue or the closed list")
     if got["action"] and GATE.search(got["action"]) and not CLASS.search(block):

@@ -1,0 +1,28 @@
+{
+  "_about": "Nederlandse woorden voor de post-mortemcontroles. Elke waarde is een reguliere expressie zonder hoofdlettergevoeligheid, dus een stam (weiger\\w*) of alternatieven (uitgevoerd|gebouwd) mogen.",
+  "finding": "bevinding",
+  "fields": {
+    "what happened": "wat (?:er )?gebeurde",
+    "root cause": "oorzaak",
+    "action": "actie",
+    "proof": "bewijs",
+    "recurrence": "herhaling",
+    "still open": "nog open",
+    "state": "stand"
+  },
+  "recurrence_levels": {"high": "hoog", "medium": "middel|gemiddeld", "low": "laag"},
+  "states": {
+    "executed": "uitgevoerd|gebouwd|gedaan",
+    "rejected": "afgewezen",
+    "parked": "geparkeerd",
+    "closed": "al gesloten|al opgelost",
+    "proposed": "voorgesteld|wacht"
+  },
+  "no_action": "geen|al gesloten|al opgelost",
+  "gate": "weiger\\w*|waarschuw\\w*",
+  "no_proof": "kan niet|geen bewijs",
+  "after_reading": "na het lezen van",
+  "no_destination": "geen bestemming",
+  "zero": "geen bevindingen",
+  "open_ends": "open eindjes"
+}

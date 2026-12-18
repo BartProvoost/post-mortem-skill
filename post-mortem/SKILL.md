@@ -116,9 +116,9 @@ Only for a finding that adds, loosens, changes or rejects a check, guard, hook, 
 
 At most **seven findings**, ranked by how often the cause would recur, not by how annoying the moment felt. Then `## Open ends` (Step 2 read 14, required, `none` allowed). Then the residue: what was noticed and NOT turned into a finding, and why. A finding whose action is none, or that was already closed, belongs in the residue or the closed list, not in the count.
 
-Format per finding: **What happened** (factual, with its trace) / **Root cause** (systemic, naming an artefact) / **Action** (file plus change) / **Proof** (what will show the change works: a check that now refuses, a test that passes, or the next situation in which the old mistake would have happened; if none can be named, say so) / **Recurrence** (high, medium, low) / **Still open** (the result of the Step 4 read: a path in backticks with the line or heading that does or does not do the job, *no existing mechanism after reading <file>*, or *no destination: delivered as text*).
+Format per finding: **What happened** (factual, with its trace) / **Root cause** (systemic, naming an artefact) / **Action** (file plus change) / **Proof** (what will show the change works: a check that now refuses, a test that passes, or the next situation in which the old mistake would have happened; if none can be named, say so) / **Recurrence** (high, medium, low) / **Still open** (the result of the Step 4 read: a path in backticks with the line or heading that does or does not do the job, *no existing mechanism after reading <file>*, or *no destination: delivered as text*) / **State** (proposed, executed in <change>, rejected, parked or already closed; flip it when the finding is built, so findings can be grouped over all reports by state).
 
-**Write the report to a file and check it.** One `### Finding N` block per finding, then `python scripts/check_report.py <file>` from this skill's folder; fix what it refuses. The file goes where `references/local.md` keeps reports; only without such a place, to the scratchpad. Where no Python is available, check the six fields by hand and say so.
+**Write the report to a file and check it.** One `### Finding N` block per finding, then `python scripts/check_report.py <file>` from this skill's folder; fix what it refuses. The file goes where `references/local.md` keeps reports; only without such a place, to the scratchpad. Where no Python is available, check the seven fields by hand and say so. The labels may be in any language that has a file in `languages/`; for another language, copy `languages/en.json` and translate its values.
 
 **The response shows every finding in full**, with all its field lines, then the path. A standing instruction to answer briefly does not shorten this: the findings ARE the answer (case 6).
 
@@ -152,10 +152,11 @@ Reads many sessions, on request only, in two forms. **Recurring work** looks for
 > **Recurrence:** high, every session that touches code ends with a claim about its state.
 > **Still open:** no existing mechanism after reading `.claude/settings.json`: its `hooks` section has no Stop entry.
 > **Class + displacement:** CONTRACT, right whoever runs the session. The cheapest way past it is to mark the failing test as skipped; recorded as the known residual, since a skipped test passes the hook.
+> **State:** proposed.
 >
 > **Residue:** two other rough moments were noticed and dropped. One tool call timed out once and did not recur, and the initial file read was larger than needed, which cost tokens but changed no outcome. Neither has a systemic cause worth a file change.
 
-A finding missing any of these elements is not finished: a trace on the symptom, a cause that names a file, a mechanism chosen over a sentence, an action with a path, a proof that can be run, a stated recurrence, a class and displacement answer for the new gate, and a residue that admits what was left out.
+A finding missing any of these elements is not finished: a trace on the symptom, a cause that names a file, a mechanism chosen over a sentence, an action with a path, a proof that can be run, a stated recurrence, a state, a class and displacement answer for the new gate, and a residue that admits what was left out.
 
 ---
 

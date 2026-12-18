@@ -1,0 +1,28 @@
+{
+  "_about": "English words the post-mortem checks look for. Each value is a case-insensitive regular expression, so a stem (refus\\w*) or alternatives (executed|built) are allowed. Copy this file to <code>.json (de.json, fr.json) and translate the values to add a language; every file in this folder is loaded and merged. This file is required.",
+  "finding": "finding",
+  "fields": {
+    "what happened": "what happened",
+    "root cause": "root cause",
+    "action": "action",
+    "proof": "proof",
+    "recurrence": "recurrence",
+    "still open": "still open",
+    "state": "state"
+  },
+  "recurrence_levels": {"high": "high", "medium": "medium", "low": "low"},
+  "states": {
+    "executed": "executed|built|done|fixed",
+    "rejected": "rejected|wontfix|declined",
+    "parked": "parked|backlog|later",
+    "closed": "already closed",
+    "proposed": "proposed|waiting"
+  },
+  "no_action": "none|no action|already closed",
+  "gate": "guard|gate|check|lint|hook|refus\\w*|warn\\w*|block\\w*",
+  "no_proof": "cannot be (?:named|proven|shown)|no proof",
+  "after_reading": "after reading",
+  "no_destination": "no destination",
+  "zero": "zero findings|nothing to change",
+  "open_ends": "open ends"
+}
