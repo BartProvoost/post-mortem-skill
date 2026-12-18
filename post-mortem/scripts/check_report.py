@@ -110,6 +110,32 @@ def problems(block):
     return out
 
 
+NUMBERED = re.compile(r"(?m)^#{2,4}\s+\**\s*([^\W\d_][^\W\d_ ]*)\s+1\b")
+
+
+def language_hint(text, folder=None):
+    """A hint when the report numbers its findings with a word no active language knows (`### Befund 1`),
+    naming the language in `languages/available/` that knows it, or how to add one; None otherwise."""
+    words = sorted({w for w in NUMBERED.findall(text) if not HEAD.search("### %s 1" % w)})
+    if not words:
+        return None
+    available = os.path.join(folder or languages.DIR, "available")
+    hits = []
+    for code in languages.codes_in(available):
+        try:
+            data = languages.json.load(io.open(os.path.join(available, code + ".json"), encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if any(re.fullmatch(r"(?i)(?:%s)" % data.get("finding", "^$"), w) for w in words):
+            hits.append(code)
+    if hits:
+        return ("the findings are numbered as %s, a language that is available but not switched on: run "
+                "`python scripts/languages.py enable %s`" % (", ".join(words), hits[0]))
+    return ("the findings are numbered as %s, which no active language knows (active: %s): copy "
+            "`languages/en.json` to `languages/<code>.json` and translate it, or write the labels in English"
+            % (", ".join(words), ", ".join(L["codes"])))
+
+
 def check(text):
     """(n_blocks, [(finding number, [problems])], [file-level problems])."""
     bl = blocks(text)
@@ -117,6 +143,9 @@ def check(text):
     top = []
     if not bl and not ZERO.search(text):
         top.append("no finding block (### Finding N) and no zero-findings line")
+        hint = language_hint(text)
+        if hint:
+            top.append(hint)
     if len(bl) > 7:
         top.append("%d findings, the cap is seven" % len(bl))
     return len(bl), per, top
