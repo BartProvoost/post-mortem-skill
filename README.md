@@ -4,7 +4,7 @@ A skill for Claude Code (and other agents that read `SKILL.md` skills) that revi
 
 > A lesson that does not reach a file is lost the moment the chat ends.
 
-**Not English only.** Reports may be written in English or Dutch out of the box, and another language is one file, no code (see *Your language* below).
+**Not English only.** Reports may be written in English, Dutch ships ready to switch on with one command, and another language is one file, no code (see *Your language* below).
 
 ## One session or many
 
@@ -90,12 +90,19 @@ Without `local.md` the skill still works: it asks once where each role lives and
 
 ## Your language
 
-The review itself follows the language you work in. The report checker (`scripts/check_report.py`) looks for words: the field labels (*What happened*, *Root cause*, ...), the state of a finding (*proposed*, *executed*), and phrases such as *no proof* or *after reading*. Those words live in `post-mortem/languages/`, one file per language, and every file there is loaded and merged, so a report may use any of them.
+The review itself follows the language you work in. The report checker (`scripts/check_report.py`) looks for words: the field labels (*What happened*, *Root cause*, ...), the state of a finding (*proposed*, *executed*), and phrases such as *no proof* or *after reading*. Those words live in `post-mortem/languages/`, one file per language. Every file directly in that folder is active and merged with the others, so a report may use any of them. `languages/available/` holds languages that ship switched off.
 
-- `en.json` is required and ships with the skill; `nl.json` (Dutch) ships too.
-- To add a language, copy `en.json` to `de.json`, `fr.json` or similar and translate the values.
+- **English is always on.** `en.json` is required and cannot be switched off: models reason mostly in English, so English labels keep working whatever else you add.
+- **Switch on a shipped language once, at first use** (Dutch ships this way), from the `post-mortem/` folder:
+
+  ```
+  python scripts/languages.py list
+  python scripts/languages.py enable nl
+  ```
+
+  `disable nl` switches it off again.
+- **Add your own language:** copy `languages/en.json` to `languages/de.json`, `fr.json` or similar and translate the values; it is active at once. Disabling it later moves it to `available/`, so it is never lost.
 - Each value is a case-insensitive regular expression, so a word stem with its endings (`refus\w*`) or several alternatives (`executed|built`) are allowed. That matters in languages with more inflection than English: translate the forms people actually write, not just the dictionary word.
-- To use English only, delete `nl.json`.
 
 ## Files
 
@@ -109,11 +116,12 @@ post-mortem/
     gates.md                       only when a finding proposes or changes a check
     cases.md                       the measurements behind the rules
   languages/
-    en.json                        English words the checker looks for (required)
-    nl.json                        the same in Dutch; add your own language beside them
+    en.json                        English words the checker looks for (required, always on)
+    available/
+      nl.json                      Dutch, switched on with `python scripts/languages.py enable nl`
   scripts/
     check_report.py                checks a report file against the finding format
-    languages.py                   loads and merges every file in languages/
+    languages.py                   loads the active languages; list, enable, disable
 post-mortem.skill                  the same folder as one upload file
 ```
 
